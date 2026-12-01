@@ -17,7 +17,7 @@ export const passwordSchema = z
     if (failed.length) {
       ctx.addIssue({
         code: "custom",
-        message: `Password needs: ${failed.map((r) => r.label.toLowerCase()).join(", ")}`,
+        message: "Password doesn't meet all the requirements below",
       });
     }
   });
