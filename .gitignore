@@ -47,3 +47,6 @@ next-env.d.ts
 
 # sentry
 .env.sentry-build-plugin
+
+# local test postgres cluster
+/.pgdata/

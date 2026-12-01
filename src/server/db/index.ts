@@ -6,28 +6,38 @@ import * as schema from "./schema";
 /**
  * Postgres (Supabase) connection.
  * DATABASE_URL is the pooled (PgBouncer, transaction mode) URL, so prepared statements
- * must be disabled. A single client is reused across hot reloads / warm lambdas.
+ * must be disabled. One client is reused across hot reloads / warm lambdas.
  */
-const globalForDb = globalThis as unknown as { __pgClient?: postgres.Sql };
+export function createDb(url: string, opts: { max?: number } = {}) {
+  const client = postgres(url, {
+    prepare: false,
+    max: opts.max ?? (process.env.NODE_ENV === "production" ? 5 : 10),
+    idle_timeout: 20,
+    connect_timeout: 10,
+    onnotice: () => {},
+  });
+  const db = drizzle(client, { schema, casing: "snake_case" });
+  return Object.assign(db, { $client: client });
+}
 
-function getClient(): postgres.Sql {
-  if (!globalForDb.__pgClient) {
-    globalForDb.__pgClient = postgres(serverEnv().DATABASE_URL, {
-      prepare: false,
-      max: process.env.NODE_ENV === "production" ? 5 : 10,
-      idle_timeout: 20,
-      connect_timeout: 10,
-    });
+export type Db = ReturnType<typeof createDb>;
+/** A Drizzle transaction handle (the argument of db.transaction's callback). */
+export type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
+/** Anything that can run queries: the db itself or an open transaction. */
+export type DbOrTx = Db | Tx;
+
+const globalForDb = globalThis as unknown as { __paysplitDb?: Db };
+
+export function getDb(): Db {
+  if (!globalForDb.__paysplitDb) {
+    globalForDb.__paysplitDb = createDb(serverEnv().DATABASE_URL);
   }
-  return globalForDb.__pgClient;
+  return globalForDb.__paysplitDb;
 }
 
-export function getDb() {
-  return drizzle(getClient(), { schema, casing: "snake_case" });
-}
-
-export type Db = ReturnType<typeof getDb>;
-
+/** Raw postgres.js client (used by health checks). */
 export function sql() {
-  return getClient();
+  return getDb().$client;
 }
+
+export { schema };

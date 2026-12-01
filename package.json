@@ -18,7 +18,11 @@
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx src/server/db/seed.ts",
-    "ci": "pnpm typecheck && pnpm lint && pnpm test"
+    "ci": "pnpm typecheck && pnpm lint && pnpm test",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "db:test:start": "node scripts/test-db.mjs start",
+    "db:test:stop": "node scripts/test-db.mjs stop"
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^9.1.0",
