@@ -89,7 +89,9 @@ export async function submitIdentity(
   const pii = protectPii(input.idNumber);
   let identityStatus: "passed" | "failed" = "failed";
   let failureReason: string | null = null;
-  if (usedElsewhere) {
+  // The sandbox has a single shared test BVN and NIN, so one-identity-per-account is only
+  // enforced in live mode (same rule as the name match below).
+  if (usedElsewhere && !provider.sandbox) {
     failureReason = "This ID is already linked to another PaySplit account.";
   } else if (!lookup.found) {
     failureReason = lookup.failureReason ?? "We could not verify that number.";

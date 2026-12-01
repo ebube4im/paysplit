@@ -139,6 +139,7 @@ pnpm test                    # both (160 tests)
   - These are tracked in PLAN.md §14.
 - **GitHub Actions.** CI is configured, including a Postgres service for integration tests,
   but GitHub currently refuses to start jobs because of an account billing lock.
-- **KYC in sandbox.** Dojah's sandbox returns fixed identities, so name matching against the
-  profile is enforced only in live mode. Only Nigeria is live; other countries are configured
+- **KYC in sandbox.** Dojah's sandbox has a single test BVN (`22222222222`) and NIN
+  (`70123456789`) with fixed names, so name matching and the one-ID-per-account rule are
+  enforced only in live mode; every test account can reuse the sandbox numbers. Only Nigeria is live; other countries are configured
   as an extension point in the region router.
