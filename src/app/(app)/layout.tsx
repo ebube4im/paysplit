@@ -1,11 +1,12 @@
+import { redirect } from "next/navigation";
 import { AppHeader } from "@/components/layout/app-header";
+import { getCurrentUser } from "@/server/auth/session";
 
-/**
- * Authenticated app shell. Phase 3 replaces the placeholder user with the real
- * session user (requireUser) and redirects unauthenticated visitors to /sign-in.
- */
-export default function AppLayout({ children }: { children: React.ReactNode }) {
-  const user = { firstName: "Demo", lastName: "User", email: "demo@paysplit.test" };
+/** Authenticated app shell. Middleware redirects guests; this re-checks server-side. */
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  const user = await getCurrentUser();
+  if (!user) redirect("/sign-in");
+  if (!user.emailVerifiedAt) redirect(`/verify-email?email=${encodeURIComponent(user.email)}`);
 
   return (
     <div className="min-h-dvh">
@@ -15,7 +16,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       >
         Skip to content
       </a>
-      <AppHeader user={user} />
+      <AppHeader user={{ firstName: user.firstName, lastName: user.lastName, email: user.email }} />
       <main id="main" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         {children}
       </main>
