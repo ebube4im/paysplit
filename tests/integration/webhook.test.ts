@@ -43,15 +43,13 @@ async function userWithAccount(verified = true) {
   const db = testDb();
   const u = await createUser(db, { verified });
   const customerCode = `CUS_${randomUUID().slice(0, 8)}`;
-  await db
-    .insert(virtualAccounts)
-    .values({
-      userId: u.id,
-      provider: "paystack",
-      providerCustomerCode: customerCode,
-      accountNumber: "9900000001",
-      status: "active",
-    });
+  await db.insert(virtualAccounts).values({
+    userId: u.id,
+    provider: "paystack",
+    providerCustomerCode: customerCode,
+    accountNumber: "9900000001",
+    status: "active",
+  });
   const w = await createWallet(db, u.id);
   const b = await createBeneficiary(db, u.id);
   await createRule(db, u.id, { wallet: w, percent: 50, priority: 1 });

@@ -12,13 +12,13 @@ accounts (provider transfers), by fixed amounts or percentages in priority order
 
 ## Try it (sandbox values only)
 
-| Step | What to do |
-|---|---|
-| Sign up | Create an account at `/sign-up` and click the verification link in your email |
-| Profile | Country **Nigeria**, any valid Nigerian mobile (e.g. `0803 123 4567`) |
-| KYC | BVN **`22222222222`** or NIN **`70123456789`** (Dojah sandbox), then a selfie |
-| Beneficiary | Bank **Paystack Test Bank (sandbox)**, account **`0000000000`** |
-| Salary | An admin sends a **test salary pay-in** from `/admin` (see below) |
+| Step        | What to do                                                                    |
+| ----------- | ----------------------------------------------------------------------------- |
+| Sign up     | Create an account at `/sign-up` and click the verification link in your email |
+| Profile     | Country **Nigeria**, any valid Nigerian mobile (e.g. `0803 123 4567`)         |
+| KYC         | BVN **`22222222222`** or NIN **`70123456789`** (Dojah sandbox), then a selfie |
+| Beneficiary | Bank **Paystack Test Bank (sandbox)**, account **`0000000000`**               |
+| Salary      | An admin sends a **test salary pay-in** from `/admin` (see below)             |
 
 To make an admin: sign up and verify a separate account, then
 `pnpm tsx scripts/make-admin.ts <email>` and sign in at `/admin/sign-in`.
@@ -53,13 +53,13 @@ Browser ──► Next.js (UI + /api/v1 route handlers)
 
 ### Double-entry ledger
 
-| Event | Debit | Credit |
-|---|---|---|
-| Salary confirmed (webhook) | provider_cash | user_salary |
-| Allocation to wallet | user_salary | user_wallet |
-| Beneficiary transfer initiated | user_salary | transfers_in_flight |
-| Transfer succeeded | transfers_in_flight | provider_cash |
-| Transfer failed / reversed | transfers_in_flight | user_salary |
+| Event                          | Debit               | Credit              |
+| ------------------------------ | ------------------- | ------------------- |
+| Salary confirmed (webhook)     | provider_cash       | user_salary         |
+| Allocation to wallet           | user_salary         | user_wallet         |
+| Beneficiary transfer initiated | user_salary         | transfers_in_flight |
+| Transfer succeeded             | transfers_in_flight | provider_cash       |
+| Transfer failed / reversed     | transfers_in_flight | user_salary         |
 
 Balances are derived from immutable entries (`account_balances` view). **Postgres itself**
 rejects unbalanced transactions (deferred constraint trigger), UPDATE/DELETE/TRUNCATE of
@@ -82,6 +82,7 @@ ledger rows, negative user balances, and edits to the audit log.
 Server-side authorization on every route, with resources scoped by user (other users' ids
 return 404). Admin routes return 404 to non-admins. Every auth action goes through our own
 API, where it is rate-limited (Upstash), audited and checked for new devices.
+
 - BVN, NIN and account numbers are AES-256-GCM encrypted at rest, stored with a keyed hash and
   last 4 digits, and masked everywhere.
 - Logs redact PII and secrets; Sentry is scrubbed.
@@ -121,14 +122,17 @@ pnpm test                    # both (160 tests)
   refused steps, clearly labelled. See [docs/TOOL_CHOICES.md](docs/TOOL_CHOICES.md).
 - **Admin pay-in.** Paystack test mode cannot fund a virtual account by API, so the admin
   builds and signs the real `charge.success` payload and runs it through the same webhook handler.
+- **Receipts** are printable pages (the browser's "Save as PDF" produces the PDF);
+  **statements** download as CSV, and their totals reconcile to the ledger.
+- **Scheduler.** Vercel Hobby cron runs `/api/cron/daily` once a day (06:00 UTC), protected by
+  `CRON_SECRET`. It handles missed-run recovery, transfer reconciliation with verify-before-retry,
+  upcoming-split and salary-awaited reminders. Pay-in webhooks remain the real trigger.
 - **Not built yet (time-boxed):**
-  - CSV/PDF statements and receipts
-  - the transactions ledger page and analytics charts
-  - cron jobs (missed-run recovery, reminders, reconciliation), wallet-to-salary moves
+  - reconciliation against the provider's transaction list, with an issues view
+  - analytics charts, wallet-to-salary moves
   - data export and account closure, MFA
   - OpenAPI docs, Playwright e2e tests
-  - Core hooks for these exist (`findTransfersToRetry`, `listTransactions` on the port,
-    notification types); they are tracked in PLAN.md §14.
+  - These are tracked in PLAN.md §14.
 - **GitHub Actions.** CI is configured, including a Postgres service for integration tests,
   but GitHub currently refuses to start jobs because of an account billing lock.
 - **KYC in sandbox.** Dojah's sandbox returns fixed identities, so name matching against the
