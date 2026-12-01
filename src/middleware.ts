@@ -51,6 +51,12 @@ export async function middleware(req: NextRequest) {
   } = await supabase.auth.getUser();
   const path = req.nextUrl.pathname;
 
+  if (!user && path.startsWith("/admin") && path !== "/admin/sign-in") {
+    const to = req.nextUrl.clone();
+    to.pathname = "/admin/sign-in";
+    to.search = "";
+    return NextResponse.redirect(to);
+  }
   if (!user && matches(path, PROTECTED)) {
     const to = req.nextUrl.clone();
     to.pathname = "/sign-in";

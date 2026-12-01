@@ -3,8 +3,11 @@
  * Swapping a provider (e.g. Paystack -> Flutterwave) is a change here, not in core.
  */
 import { BrevoSmtpEmailProvider } from "@/server/adapters/brevo/smtp-email-provider";
+import { PaystackPaymentProvider } from "@/server/adapters/paystack/paystack-payment-provider";
+import { DomainError } from "@/server/core/errors";
 import { logger } from "@/server/logger";
 import type { EmailProvider } from "@/server/ports/EmailProvider";
+import type { PaymentProvider } from "@/server/ports/PaymentProvider";
 
 let email: EmailProvider | null | undefined;
 
@@ -25,6 +28,29 @@ export function getEmailProvider(): EmailProvider | null {
     from: EMAIL_FROM,
   });
   return email;
+}
+
+let payments: PaymentProvider | undefined;
+
+/** Payment provider (Paystack test mode). Throws PROVIDER_UNAVAILABLE when not configured. */
+export function getPaymentProvider(): PaymentProvider {
+  if (payments) return payments;
+  const key = process.env.PAYSTACK_SECRET_KEY;
+  if (!key) {
+    throw new DomainError(
+      "PROVIDER_UNAVAILABLE",
+      "Payments are not configured yet. Please try again later.",
+    );
+  }
+  payments = new PaystackPaymentProvider(key, {
+    sandboxFallbacks: process.env.PAYSTACK_SANDBOX_FALLBACKS === "1",
+  });
+  return payments;
+}
+
+/** For tests: inject a fake provider. */
+export function setPaymentProviderForTests(p: PaymentProvider | undefined) {
+  payments = p;
 }
 
 export function appUrl(path = ""): string {

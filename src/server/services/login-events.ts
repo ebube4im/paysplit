@@ -67,14 +67,12 @@ export async function recordSignIn(
     device,
   );
 
-  await db
-    .insert(loginEvents)
-    .values({
-      userId: input.userId,
-      ipHash: device.ipHash,
-      userAgent: device.userAgent,
-      createdAt: at,
-    });
+  await db.insert(loginEvents).values({
+    userId: input.userId,
+    ipHash: device.ipHash,
+    userAgent: device.userAgent,
+    createdAt: at,
+  });
   await writeAudit(db, {
     actorUserId: input.userId,
     actorRole: "user",

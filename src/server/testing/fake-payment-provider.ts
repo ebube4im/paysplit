@@ -126,7 +126,7 @@ export class FakePaymentProvider implements PaymentProvider {
     }));
   }
 
-  async parseWebhook(): Promise<PaymentWebhookEvent | null> {
+  async parseWebhook(_raw: string, _headers: Headers): Promise<PaymentWebhookEvent | null> {
     return null;
   }
 

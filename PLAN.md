@@ -394,27 +394,29 @@ Wallet→salary move (should-have), data export, account close, MFA (bonus), ana
 
 **Brief — core product**
 - [ ] Sign up, sign in, manage account securely
-- [ ] KYC (NIN/BVN + liveness) gates disbursement; unverified users can configure but not disburse
+- [x] KYC (NIN/BVN + liveness) gates disbursement; unverified users can configure but not disburse
 - [ ] Dedicated collection account per user via payment sandbox; pay-in triggers split; no debit of external bank
-- [ ] Savings wallet, beneficiaries, rules by fixed and/or percentage
-- [ ] Automatic split on pay cycle + manual trigger; sends to beneficiaries, moves to savings
+- [x] Savings wallet, beneficiaries, rules by fixed and/or percentage
+- [x] Automatic split on pay cycle + manual trigger; sends to beneficiaries, moves to savings
 - [ ] Balances, upcoming & past splits, per-transaction detail, receipts/statements
 - [ ] Web app matches Figma: dashboard, rule builder, history, settings
 - [ ] Real sandbox integrations for auth, KYC, payments (not mocked); free tools only
 
+> Phases 4-6 + admin pay-in notes: Paystack test mode on this account has Dedicated NUBAN disabled and limits live-bank resolves, so PAYSTACK_SANDBOX_FALLBACKS=1 simulates ONLY those two refused steps (labelled 'simulated'); customers, banks, test-bank resolve, signed webhooks and the whole split/ledger path are real. DVA via Flutterwave is the documented alternative.
+>
 > Phase 3 notes: auth runs through our own /api/v1/auth routes (rate-limited, audited, new-device alerts); FR-01 and "sign up, sign in, manage account" get ticked once the live Supabase email flow (custom SMTP + templates) is confirmed end to end. Rate limiting is live for auth + profile; the remaining endpoints (KYC, resolve, Run Now, transfers, admin) get it as they land.
 >
 > Phase 2 notes: core ledger/engine/transfer guarantees are done and tested against real Postgres; webhook dedupe (FR-28) and API-level eligibility (FR-06) get ticked when their endpoints land in Phases 5–6.
 
 **Brief — qualities:** [x] money accurate/rounding · [x] auditable ledger & balances · [x] safe retries, no double pay · [x] no double-run per cycle · [ ] secure (authN/Z, secrets, PII, validation) · [ ] in-app + email notifications · [ ] empty/loading/error states + accessibility
 
-**Scope §5 hard parts:** [x] allocation engine · [x] integer minor units · [x] double-entry ledger (derived balances, immutable) · [ ] scheduler + manual + missed runs + no dupes · [ ] idempotency & webhooks · [ ] reconciliation surfaced · [ ] security + audit
+**Scope §5 hard parts:** [x] allocation engine · [x] integer minor units · [x] double-entry ledger (derived balances, immutable) · [ ] scheduler + manual + missed runs + no dupes · [x] idempotency & webhooks · [ ] reconciliation surfaced · [ ] security + audit
 
 **Scope §6 cross-cutting:** [ ] notifications (verification result, split full/partial, transfer failed/retrying, insufficient funds, upcoming split, new login) · [ ] emails (welcome/verify, verification result, receipt per disbursement, failed transfer, monthly summary) · [ ] receipts & statements CSV/PDF · [ ] audit log · [x] structured logs + Sentry + health *(Phase 1: pino w/ redaction, Sentry w/ PII scrubbing — activates when DSN set, `/api/health`)* · [ ] all UI states · [ ] WCAG 2.2 AA · [ ] currency formatting + TZ-aware scheduling · [ ] rate limiting · [ ] data export + privacy hygiene · [ ] tests + README + OpenAPI
 
-**Scope App. B:** [ ] VerificationProvider port · [x] PaymentProvider port · [ ] region router · [x] normalized models/statuses · [x] core never imports provider SDKs *(enforced by architecture.test.ts)* · [x] tiered limits
+**Scope App. B:** [x] VerificationProvider port · [x] PaymentProvider port · [x] region router · [x] normalized models/statuses · [x] core never imports provider SDKs *(enforced by architecture.test.ts)* · [x] tiered limits
 
-**PRD FRs:** [ ] FR-01 register + email verify · [x] FR-02 dashboard + resume onboarding · [x] FR-03 country + phone · [ ] FR-04 BVN/NIN + liveness (+intl fields config) · [ ] FR-05 status model · [ ] FR-06 backend eligibility enforcement · [ ] FR-07 DVA provisioning/display/copy/dedupe · [ ] FR-08 expected salary day (1–31, last-day clamp, never triggers) · [ ] FR-09 wallets (+target, Save / Save & Create Rule) · [ ] FR-10 wallet detail · [ ] FR-11 wallet→salary (should) · [ ] FR-12 beneficiaries (+resolve) · [ ] FR-13 beneficiary detail · [ ] FR-14 create rule · [x] FR-15 allocation & priority · [ ] FR-16 review & activate · [ ] FR-17 manage rules · [ ] FR-18 auto + Run Now · [x] FR-19 insufficient funds & remainder · [ ] FR-20 split history · [ ] FR-21 dashboard · [ ] FR-22 transaction history · [ ] FR-23 detail, receipts, statements · [ ] FR-24 notification prefs + emails · [ ] FR-25 profile/salary account/settings · [ ] FR-26 data protection/access · [x] FR-27 ledger · [ ] FR-28 duplicate prevention & failures · [ ] FR-29 admin auth · [ ] FR-30 admin users · [ ] FR-31 admin salary txns & config · [ ] FR-32 admin pay-in & runs · [ ] FR-33 admin settings
+**PRD FRs:** [ ] FR-01 register + email verify · [x] FR-02 dashboard + resume onboarding · [x] FR-03 country + phone · [x] FR-04 BVN/NIN + liveness (+intl fields config) · [x] FR-05 status model · [x] FR-06 backend eligibility enforcement · [x] FR-07 DVA provisioning/display/copy/dedupe · [x] FR-08 expected salary day (1–31, last-day clamp, never triggers) · [x] FR-09 wallets (+target, Save / Save & Create Rule) · [ ] FR-10 wallet detail · [ ] FR-11 wallet→salary (should) · [x] FR-12 beneficiaries (+resolve) · [ ] FR-13 beneficiary detail · [x] FR-14 create rule · [x] FR-15 allocation & priority · [x] FR-16 review & activate · [x] FR-17 manage rules · [x] FR-18 auto + Run Now · [x] FR-19 insufficient funds & remainder · [x] FR-20 split history · [ ] FR-21 dashboard · [ ] FR-22 transaction history · [ ] FR-23 detail, receipts, statements · [ ] FR-24 notification prefs + emails · [ ] FR-25 profile/salary account/settings · [ ] FR-26 data protection/access · [x] FR-27 ledger · [x] FR-28 duplicate prevention & failures · [x] FR-29 admin auth · [ ] FR-30 admin users · [ ] FR-31 admin salary txns & config · [x] FR-32 admin pay-in & runs · [ ] FR-33 admin settings
 
 **Deliverables:** [ ] public repo + README · [x] live URL *(https://paysplit-opal.vercel.app, auto-deploys from main)* · [ ] 3–5 min video · [ ] tool-choice writeup
 

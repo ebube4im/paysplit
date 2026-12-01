@@ -55,7 +55,7 @@ export function ProfileForm({
     setFormError(null);
     try {
       await api("/api/v1/me", { method: "PATCH", body: values });
-      router.push("/dashboard");
+      router.push("/onboarding/kyc");
       router.refresh();
     } catch (e) {
       setFormError(applyApiError(e, setError));
