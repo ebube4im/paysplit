@@ -9,6 +9,7 @@ accounts (provider transfers), by fixed amounts or percentages in priority order
 - **Admin portal:** https://paysplit-opal.vercel.app/admin
 - **API docs (interactive):** https://paysplit-opal.vercel.app/api/docs · spec: `/api/openapi.json`
 - **Tool-choice writeup:** [docs/TOOL_CHOICES.md](docs/TOOL_CHOICES.md)
+- **Requirement coverage + demo script:** [docs/DEMO_AND_REQUIREMENTS.md](docs/DEMO_AND_REQUIREMENTS.md)
 - **Build plan and requirement traceability:** [PLAN.md](PLAN.md) §14
 
 ## Try it (sandbox values only)
