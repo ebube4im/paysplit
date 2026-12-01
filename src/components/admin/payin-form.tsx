@@ -128,7 +128,9 @@ export function AdminPayinForm({ userId, userLabel }: { userId: string; userLabe
                     <span>req {n(a.requestedKobo)}</span>
                     <span>got {n(a.allocatedKobo)}</span>
                     <StatusChip status={a.status} />
-                    {a.skipReason && <span className="text-gray-700">{a.skipReason}</span>}
+                    {a.skipReason && a.status !== "skipped_insufficient_funds" && (
+                      <span className="text-gray-700">{a.skipReason}</span>
+                    )}
                   </li>
                 ))}
               </ul>

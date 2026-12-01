@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { PageHeader } from "@/components/layout/page-header";
 import { Card, StatusChip } from "@/components/ui-kit";
+import { triggerLabel } from "@/lib/labels";
 import { getCurrentUser } from "@/server/auth/session";
 import { DomainError } from "@/server/core/errors";
 import { bpsToPercentString, formatNaira } from "@/server/core/money";
@@ -24,7 +25,7 @@ export default async function ExecutionPage({ params }: { params: Promise<{ id: 
     <>
       <PageHeader
         title="Split details"
-        description={`${e.trigger.replace("_", " ")} run · ${e.startedAt.toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short", timeZone: user.timezone })} · ref ${e.reference}`}
+        description={`${triggerLabel(e.trigger)} · ${e.startedAt.toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short", timeZone: user.timezone })} · ref ${e.reference}`}
         actions={
           <Link
             href="/split-rules"
@@ -91,7 +92,9 @@ export default async function ExecutionPage({ params }: { params: Promise<{ id: 
                 <td className="px-4 py-3 tabular-nums">{formatNaira(a.availableBeforeKobo)}</td>
                 <td className="px-4 py-3">
                   <StatusChip status={a.status} />
-                  {a.skipReason && <p className="mt-1 text-xs text-gray-700">{a.skipReason}</p>}
+                  {a.skipReason && a.status !== "skipped_insufficient_funds" && (
+                    <p className="mt-1 text-xs text-gray-700">{a.skipReason}</p>
+                  )}
                 </td>
                 <td className="px-4 py-3 text-xs">
                   {a.transfer ? (

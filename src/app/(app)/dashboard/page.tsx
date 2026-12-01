@@ -9,6 +9,7 @@ import { SetupChecklist } from "@/components/onboarding/setup-checklist";
 import { RunNowButton } from "@/components/rules/run-now";
 import { EmptyState } from "@/components/states/empty-state";
 import { Card, StatusChip } from "@/components/ui-kit";
+import { triggerLabel } from "@/lib/labels";
 import { getCurrentUser } from "@/server/auth/session";
 import { formatNaira } from "@/server/core/money";
 import { nextExpectedSalaryDate } from "@/server/core/scheduler";
@@ -162,8 +163,8 @@ export default async function DashboardPage() {
                         timeZone: user.timezone,
                       })}
                     </span>
-                    <span className="flex-1 capitalize">
-                      {e.trigger.replace("_", " ")} split of {formatNaira(e.baseAmountKobo)}
+                    <span className="flex-1">
+                      {triggerLabel(e.trigger)} of {formatNaira(e.baseAmountKobo)}
                     </span>
                     <span className="tabular-nums">
                       {formatNaira(e.totalToWalletsKobo + e.totalToBeneficiariesKobo)} allocated

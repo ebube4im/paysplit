@@ -3,41 +3,29 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { applyApiError } from "@/components/auth/apply-errors";
 import { Field, FormError } from "@/components/forms/field";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { api } from "@/lib/api-client";
-import {
-  LIVE_COUNTRIES,
-  type ProfileStepInput,
-  SUPPORTED_COUNTRIES,
-  countryName,
-  profileStepSchema,
-} from "@/shared/schemas/profile";
+import { LIVE_COUNTRIES, type ProfileStepInput, profileStepSchema } from "@/shared/schemas/profile";
 
 const PHONE_HINT: Record<string, string> = { NG: "e.g. 0803 123 4567" };
 
 export function ProfileForm({
+  countries,
   defaultCountry,
   defaultPhone,
 }: {
+  /** Built on the server so server and browser render identical names (no hydration mismatch). */
+  countries: { code: string; name: string }[];
   defaultCountry?: string | null;
   defaultPhone?: string | null;
 }) {
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
-  const countries = useMemo(
-    () =>
-      [...SUPPORTED_COUNTRIES]
-        .map((code) => ({ code, name: countryName(code) }))
-        .sort((a, b) =>
-          a.code === "NG" ? -1 : b.code === "NG" ? 1 : a.name.localeCompare(b.name),
-        ),
-    [],
-  );
   const {
     register,
     handleSubmit,

@@ -221,7 +221,7 @@ export async function getOnboarding(db: DbOrTx, user: UserRow) {
       id: "rule",
       label: "Create your first split rule",
       done: (r?.n ?? 0) > 0,
-      href: "/split-rules/new",
+      href: "/split-rules",
     },
   ];
   const completed = steps.filter((s) => s.done).length;

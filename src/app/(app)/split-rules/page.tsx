@@ -7,6 +7,7 @@ import { RuleBuilder } from "@/components/rules/rule-builder";
 import { RunNowButton } from "@/components/rules/run-now";
 import { EmptyState } from "@/components/states/empty-state";
 import { ApiButton, Card, StatusChip } from "@/components/ui-kit";
+import { triggerLabel } from "@/lib/labels";
 import { getCurrentUser } from "@/server/auth/session";
 import { formatNaira } from "@/server/core/money";
 import { getDb } from "@/server/db";
@@ -199,7 +200,7 @@ export default async function SplitRulesPage({
                       timeZone: user.timezone,
                     })}
                   </td>
-                  <td className="px-4 py-3 capitalize">{e.trigger.replace("_", " ")}</td>
+                  <td className="px-4 py-3">{triggerLabel(e.trigger)}</td>
                   <td className="px-4 py-3 tabular-nums">{formatNaira(e.baseAmountKobo)}</td>
                   <td className="px-4 py-3 tabular-nums">{formatNaira(e.totalToWalletsKobo)}</td>
                   <td className="px-4 py-3 tabular-nums">
