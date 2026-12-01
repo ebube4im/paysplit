@@ -418,7 +418,7 @@ Wallet→salary move (should-have), data export, account close, MFA (bonus), ana
 
 **PRD FRs:** [ ] FR-01 register + email verify · [x] FR-02 dashboard + resume onboarding · [x] FR-03 country + phone · [x] FR-04 BVN/NIN + liveness (+intl fields config) · [x] FR-05 status model · [x] FR-06 backend eligibility enforcement · [x] FR-07 DVA provisioning/display/copy/dedupe · [x] FR-08 expected salary day (1–31, last-day clamp, never triggers) · [x] FR-09 wallets (+target, Save / Save & Create Rule) · [ ] FR-10 wallet detail · [ ] FR-11 wallet→salary (should) · [x] FR-12 beneficiaries (+resolve) · [ ] FR-13 beneficiary detail · [x] FR-14 create rule · [x] FR-15 allocation & priority · [x] FR-16 review & activate · [x] FR-17 manage rules · [x] FR-18 auto + Run Now · [x] FR-19 insufficient funds & remainder · [x] FR-20 split history · [ ] FR-21 dashboard · [ ] FR-22 transaction history · [ ] FR-23 detail, receipts, statements · [ ] FR-24 notification prefs + emails · [ ] FR-25 profile/salary account/settings · [ ] FR-26 data protection/access · [x] FR-27 ledger · [x] FR-28 duplicate prevention & failures · [x] FR-29 admin auth · [ ] FR-30 admin users · [ ] FR-31 admin salary txns & config · [x] FR-32 admin pay-in & runs · [ ] FR-33 admin settings
 
-**Deliverables:** [ ] public repo + README · [x] live URL *(https://paysplit-opal.vercel.app, auto-deploys from main)* · [ ] 3–5 min video · [ ] tool-choice writeup
+**Deliverables:** [x] public repo + README · [x] live URL *(https://paysplit-opal.vercel.app, auto-deploys from main)* · [ ] 3–5 min video · [x] tool-choice writeup
 
 ---
 
