@@ -3,6 +3,8 @@
 Live: https://paysplit-opal.vercel.app · Admin: `/admin` · API docs: `/api/docs` ·
 Repo: https://github.com/ebube4im/paysplit
 
+Demo Video: https://drive.google.com/drive/folders/1ApJtUA6rX6g8VQ7iSgsD5KVpIUS6cY_V?usp=sharing  
+
 Status key: ✅ done · 🟡 partial (what's missing is stated) · ❌ not built
 
 ## 1. PRD functional requirements (FR-01 … FR-33)
