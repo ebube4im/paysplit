@@ -88,7 +88,7 @@ export async function listTransactions(db: DbOrTx, userId: string, f: TxnFilters
           : undefined,
       ),
     )
-    .orderBy(desc(ledgerTransactions.createdAt))
+    .orderBy(desc(ledgerTransactions.createdAt), desc(ledgerTransactions.reference))
     .limit(500);
 
   return rows.map((r) => ({

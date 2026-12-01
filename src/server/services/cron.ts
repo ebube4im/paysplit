@@ -21,6 +21,7 @@ import { logger } from "@/server/logger";
 import type { EmailProvider } from "@/server/ports/EmailProvider";
 import type { PaymentProvider } from "@/server/ports/PaymentProvider";
 import { notifySplitResult } from "@/server/services/payments-webhook";
+import { runReconciliation } from "@/server/services/reconciliation";
 
 export interface CronDeps {
   db: Db;
@@ -132,6 +133,18 @@ export async function runDailyJob(deps: CronDeps) {
         if (r.created) report.awaited++;
       }
     }
+  }
+  // 5. Reconciliation of the last 48h against the provider
+  try {
+    const r = await runReconciliation(
+      { db: deps.db, provider: deps.provider },
+      { from: new Date(now.getTime() - 2 * 86_400_000), to: now },
+      "cron",
+    );
+    Object.assign(report, { reconciliationIssues: r.issues });
+  } catch (e) {
+    report.errors++;
+    logger.error({ err: (e as Error).message }, "cron: reconciliation failed");
   }
   logger.info(report, "cron: daily job finished");
   return report;

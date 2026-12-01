@@ -48,7 +48,9 @@ describe.skipIf(!hasTestDb)("transactions, statements and the daily job", () => 
     expect(s.openingKobo).toBe(0n);
     expect(s.closingKobo).toBe(await getSalaryBalance(db, u.id));
     expect(s.closingKobo).toBe(naira(270_000)); // 300k - 30k wallet; failed transfer reversed
-    expect(s.lines.map((l) => l.type)).toEqual(["salary", "wallet", "transfer", "reversal"]);
+    // Postings made in one DB transaction share a timestamp, so compare the set of lines.
+    expect(s.lines.map((l) => l.type).sort()).toEqual(["reversal", "salary", "transfer", "wallet"]);
+    expect(s.lines.at(-1)?.balanceAfterKobo).toBe(s.closingKobo);
 
     const csv = statementCsv(s, from, to);
     expect(csv).toContain('"Closing balance (NGN)","270000.00"');

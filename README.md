@@ -7,6 +7,7 @@ accounts (provider transfers), by fixed amounts or percentages in priority order
 
 - **Live app:** https://paysplit-opal.vercel.app (health: [`/api/health`](https://paysplit-opal.vercel.app/api/health))
 - **Admin portal:** https://paysplit-opal.vercel.app/admin
+- **API docs (interactive):** https://paysplit-opal.vercel.app/api/docs · spec: `/api/openapi.json`
 - **Tool-choice writeup:** [docs/TOOL_CHOICES.md](docs/TOOL_CHOICES.md)
 - **Build plan and requirement traceability:** [PLAN.md](PLAN.md) §14
 
@@ -124,14 +125,16 @@ pnpm test                    # both (160 tests)
   builds and signs the real `charge.success` payload and runs it through the same webhook handler.
 - **Receipts** are printable pages (the browser's "Save as PDF" produces the PDF);
   **statements** download as CSV, and their totals reconcile to the ledger.
+- **Reconciliation** compares our salary payments and transfers with Paystack's records
+  (daily in cron and on demand in the admin portal). It records missing, amount and status
+  mismatches as issues, and excludes admin test pay-ins and labelled simulated transfers.
 - **Scheduler.** Vercel Hobby cron runs `/api/cron/daily` once a day (06:00 UTC), protected by
   `CRON_SECRET`. It handles missed-run recovery, transfer reconciliation with verify-before-retry,
   upcoming-split and salary-awaited reminders. Pay-in webhooks remain the real trigger.
 - **Not built yet (time-boxed):**
-  - reconciliation against the provider's transaction list, with an issues view
   - analytics charts, wallet-to-salary moves
   - data export and account closure, MFA
-  - OpenAPI docs, Playwright e2e tests
+  - Playwright e2e tests
   - These are tracked in PLAN.md §14.
 - **GitHub Actions.** CI is configured, including a Postgres service for integration tests,
   but GitHub currently refuses to start jobs because of an account billing lock.
