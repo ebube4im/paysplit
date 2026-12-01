@@ -1,0 +1,6 @@
+.next
+node_modules
+pnpm-lock.yaml
+src/server/db/migrations
+src/components/ui
+PLAN.md
